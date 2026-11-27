@@ -1,34 +1,38 @@
 
-let nome = prompt("Digite o nome do herói:");
-let xp = Number(prompt("Digite a quantidade de XP do herói:"));
-let nivel = "";
+const readline = require("readline");
 
-if (xp < 1000) {
-    nivel = "Ferro";
-}
-else if (xp <= 2000) {
-    nivel = "Bronze";
-}
-else if (xp <= 5000) {
-    nivel = "Prata";
-}
-else if (xp <= 7000) {
-    nivel = "Ouro";
-}
-else if (xp <= 8000) {
-    nivel = "Platina";
-}
-else if (xp <= 9000) {
-    nivel = "Ascendente";
-}
-else if (xp <= 10000) {
-    nivel = "Imortal";
-}
-else {
-    nivel = "Radiante";
-}
+const entrada = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
 
-for (let i = 0; i < 1; i++) {
-    console.log("O Herói de nome " + nome +
-    " está no nível de " + nivel);
-}
+    entrada.question("Digite o nome do herói: ", (nome) => {
+
+    entrada.question("Digite a quantidade de XP do herói: ", (experiencia) => {
+
+        let xp = Number(experiencia);
+        let nivel = "";
+
+        if (xp < 1000) {
+            nivel = "Ferro";
+        } else if (xp <= 2000) {
+            nivel = "Bronze";
+        } else if (xp <= 5000) {
+            nivel = "Prata";
+        } else if (xp <= 7000) {
+            nivel = "Ouro";
+        } else if (xp <= 8000) {
+            nivel = "Platina";
+        } else if (xp <= 9000) {
+            nivel = "Ascendente";
+        } else if (xp <= 10000) {
+            nivel = "Imortal";
+        } else {
+            nivel = "Radiante";
+        }
+
+        console.log("O Herói de nome " + nome + " está no nível de " + nivel);
+
+        entrada.close();
+    });
+});
